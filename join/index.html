@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join my duel on ScreenDuel</title>
+<meta name="description" content="Bet you can't stay off your phone longer than me. Lowest screen time wins.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Bet you can't stay off your phone longer than me">
+<meta property="og:description" content="Join my screen time duel on ScreenDuel. Lowest screen time wins.">
+<meta property="og:image" content="https://codemiester3000.github.io/screenduel-site/icon.png">
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+.code { font: 600 3rem/1.1 Fredoka, sans-serif; letter-spacing: .12em; margin: .25em 0; user-select: all; }
+</style>
+</head>
+<body>
+<main>
+<header>
+<img src="../icon.png" alt="">
+<a href="../">ScreenDuel</a>
+</header>
+
+<h1>You've been challenged</h1>
+<p class="lede">A friend bets you can't stay off your phone longer than they can. Lowest screen time wins.</p>
+
+<section>
+<h2>1. Get the app</h2>
+<p>ScreenDuel is for iPhone.</p>
+<p><a class="button" href="https://apps.apple.com/app/id6849320294">Get ScreenDuel</a></p>
+</section>
+
+<section id="invite" hidden>
+<h2>2. Come back here and join</h2>
+<p><a class="button" id="open" href="#">Join the duel</a></p>
+<p>Or open ScreenDuel, tap "Join with a code" and type:</p>
+<p class="code" id="code"></p>
+</section>
+
+<section id="no-invite">
+<h2>2. Join the duel</h2>
+<p>Open ScreenDuel, tap "Join with a code" and type the code your friend sent you.</p>
+</section>
+</main>
+<script>
+const code = (new URLSearchParams(location.search).get("code") || "").toUpperCase();
+if (/^[A-Z0-9]{6}$/.test(code)) {
+  document.getElementById("code").textContent = code;
+  document.getElementById("open").href = "screenduel://join/" + code;
+  document.getElementById("invite").hidden = false;
+  document.getElementById("no-invite").hidden = true;
+}
+</script>
+</body>
+</html>
